@@ -101,12 +101,18 @@ No backend, no network requests: your data never leaves your browser.
   of scope, findings and candidates to triage, methodology progress, a list of what is pending
   before delivery (checklist items still open among them) with a link to each place, the
   recent activity and a way to the network analysis.
+- **Attack chains:** join findings, in the order of the attack, into a chain with its impact and a
+  note per step, drawn as a simple flow. Its severity is yours, with a reason; the most severe step
+  is shown as a reference only. The report tells the attack narrative before the detailed
+  findings, each step linked to its finding.
 - **Findings you document**, apart from what tools detect: a card in sections (affected assets,
   services and locations, description, impact, reproduction and remediation in safe Markdown),
   stable references such as `PF-001`, a CVSS 3.1 and 4.0 calculator whose score sets the
   severity, the CWE catalogue of MITRE bundled for offline search, a library of finding
   templates (97 built in, in English, Spanish, German, French and Russian, offered in the
-  language of your reports, plus your own), statuses from draft to confirmed, search, filters and bulk
+  language of your reports, plus your own), statuses from draft to confirmed, a validation apart from the status (suspected, validated,
+  exploitable, not reproducible) with a confidence and the level of testing, structured
+  reproduction steps, search, filters and bulk
   actions, and warnings before delivery (no evidence, no remediation, out of scope, possible
   duplicate). Create a retest that carries the confirmed findings to a new engagement, then give
   each one its result (remediated, partially remediated, not remediated, risk accepted) with a
@@ -142,7 +148,8 @@ No backend, no network requests: your data never leaves your browser.
   phases based on NIST SP 800-115, external network, internal network and Active Directory, web
   application, API and mobile), with OWASP WSTG, ASVS, API Security Top 10 and MASVS identifiers
   as references. Follow them as a checklist by phases with its progress, take notes, mark what
-  does not apply, add items of your own, and create findings or add evidence from any item.
+  does not apply, record whether each control passed, failed or could not be evaluated, see what is still to test
+  (scope nobody touched, incomplete scans, services without tests), add items of your own, and create findings or add evidence from any item.
   Updating to a new version of a methodology keeps the work done. Write your own in the Library,
   from scratch or from a copy of a built-in one, and move them between browsers in a file.
 - **Notes** of the engagement: meeting notes, test accounts given by the client and observations
@@ -155,7 +162,9 @@ No backend, no network requests: your data never leaves your browser.
   encryption state are always visible in the header.
 - **Import centre** for nmap (XML, grepable and normal), masscan (XML, list and JSON), Nuclei
   (JSON lines, `-jsonl`), Burp Suite (issues XML), OWASP ZAP (traditional XML or JSON), Nessus
-  (`.nessus` v2) and OpenVAS / Greenbone (XML report) results, and any other CSV:
+  (`.nessus` v2), OpenVAS / Greenbone (XML report), SARIF (Semgrep, Gitleaks, Checkov, Trivy…),
+  Trivy JSON and OWASP Dependency-Check (JSON or XML) results, CycloneDX and SPDX SBOMs, and any
+  other CSV:
   drop the files, choose them or paste the output and see what was understood before anything is
   added. Each tool has its card, with what it brings and how to get its file. It counts the new and existing assets, services and hosts outside the scope, warns about a
   file already imported, and keeps the history of each import, with its hash and original copy,
@@ -184,6 +193,21 @@ No backend, no network requests: your data never leaves your browser.
   triage, one candidate per NVT, host, port and protocol, with the threat, CVE, CVSS and what the
   NVT saw. The quality of detection (QoD) is shown as confidence, and results under 70 % are
   hidden until you ask for them, as in Greenbone. Log results are kept as data of each asset.
+- **Code and configuration results** (SARIF) land in the same triage, one candidate per result
+  on its repository, with file and line, the tool and a suggested severity. Repositories are assets
+  of their own, never hosts of the network views; suppressed results arrive dismissed, and secrets
+  are masked, with no copy of the original kept unless the engagement is encrypted.
+- **Vulnerable dependencies and images** (Trivy JSON of an image, a file system or a repository,
+  and OWASP Dependency-Check in JSON or XML) land in the same triage, one candidate per
+  vulnerability and package, with the installed and fixed version, CVE, CWE and CVSS; the suggested
+  severity comes from the CVSS. The same CVE in the same package and version found by both tools is
+  one candidate that names them both. Container images are assets of their own, never hosts of the
+  network views; Trivy misconfigurations and secrets are read too, secrets masked.
+- **Software bills of materials** (CycloneDX JSON or XML 1.4–1.6, SPDX JSON 2.2–2.3): the
+  components of the repository or image, with version, package URL, license, supplier and whether
+  each is a direct or transitive dependency, in a Components tab of the asset with search and
+  filters. The vulnerabilities a CycloneDX lists join the triage as candidates, and with the local
+  CVE base on, components with a CPE it covers become potential candidates too.
 - **Any CSV** (a tool without its own importer, or an inventory from the client): map its columns
   to asset, port, title, severity, CVE, CVSS and more, from suggestions, and choose what each
   severity value means; nothing ambiguous is guessed. Rows with a title become candidates, the rest
@@ -199,8 +223,9 @@ No backend, no network requests: your data never leaves your browser.
   and scan comparison. Explainable risk and priority per host (an aid to prioritise, not a
   replacement for the severity of findings), coverage, anomalies, correlations and an inventory of
   products and versions. A host opens its asset card from any of them.
-- **Known vulnerabilities** from the `vulners` script or from a CVE base you import (NVD JSON 2.0).
-  Nothing is looked up online.
+- **Known vulnerabilities** from the `vulners` script or from a CVE base you import (NVD JSON 2.0),
+  with known exploitation (CISA KEV) and EPSS scores (FIRST) from files you import, on candidates,
+  findings, hosts and the report. Nothing is looked up online.
 - **The report of the engagement**, made from what you documented: cover, document control,
   executive summary, scope, methodology coverage, findings with their evidence, retest and
   appendices, in the language you choose. One self-contained HTML file (no script, images
@@ -243,6 +268,8 @@ No backend, no network requests: your data never leaves your browser.
   iterations), from its settings or when it is created. Only the alias you choose is shown while
   it is locked, and there is no recovery if the passphrase is forgotten. **Lock** it from the
   header at any time; it locks by itself after 15 minutes without activity (5 to 120 in Settings).
+  Its retest, its copies and the packages you import can be encrypted too, each with its own
+  passphrase.
 - **Storage** in Settings: how much this browser keeps, persistent storage, the files of each
   engagement, and emptying the trash or the original copies of imports of the open one.
 - **Your profile and preferences**, kept in this browser: display name, interface and report
