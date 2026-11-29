@@ -100,7 +100,9 @@ No backend, no network requests: your data never leaves your browser.
 - **Engagement summary** on Overview: client, status, dates and days to delivery, assets in and out
   of scope, findings and candidates to triage, methodology progress, a list of what is pending
   before delivery (checklist items still open among them) with a link to each place, the
-  recent activity and a way to the network analysis.
+  recent activity and a way to the network analysis. A quality panel measures the pentest itself:
+  false positives, validated findings, evidence, reviewed assets, controls with a result, mean
+  time to remediate and regressions, each saying what it counts and what data is missing.
 - **Attack chains:** join findings, in the order of the attack, into a chain with its impact and a
   note per step, drawn as a simple flow. Its severity is yours, with a reason; the most severe step
   is shown as a reference only. The report tells the attack narrative before the detailed
