@@ -11,7 +11,7 @@ bring together what your tools find and what you document, up to the report.<br 
 No backend, no network requests: your data never leaves your browser.
 
 [![Release](https://img.shields.io/github/v/release/apiraces-hiberuscom/penflow?style=flat-square&color=2672cc&label=release)](https://github.com/apiraces-hiberuscom/penflow/releases/latest)
-[![License: MIT](https://img.shields.io/badge/license-MIT-2672cc?style=flat-square)](LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-2672cc?style=flat-square)](LICENSE)
 [![Network requests: none](https://img.shields.io/badge/network_requests-none-2e7d32?style=flat-square)](#privacy)
 [![Works offline](https://img.shields.io/badge/works-offline-2e7d32?style=flat-square)](#four-ways-to-use-it)
 [![Languages](https://img.shields.io/badge/languages-EN_%C2%B7_ES_%C2%B7_DE_%C2%B7_FR_%C2%B7_RU-6b6b6b?style=flat-square)](#what-it-does-today)
@@ -436,5 +436,6 @@ engagement data or tool output: it describes someone's systems.
 ---
 
 <div align="center">
-<sub>Created by <b>Alejandro Piraces Perez</b> · Released under the <a href="LICENSE">MIT License</a></sub>
+<sub>Created by <b>Alejandro Piraces Perez</b> · Released under the <a href="LICENSE">Apache License 2.0</a> (keep the <a href="NOTICE">NOTICE</a> attribution)<br />
+<a href="https://www.linkedin.com/in/alejandropiraces/">LinkedIn</a> · <a href="https://buymeacoffee.com/pi_ra">Buy me a coffee</a></sub>
 </div>
