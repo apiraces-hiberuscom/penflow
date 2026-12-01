@@ -220,7 +220,11 @@ No backend, no network requests: your data never leaves your browser.
   that saw it. Merge assets that are the same and separate them again without losing anything.
   Each asset has a card with its services, findings, evidence, candidates and the history of every
   import,
-  and every observed value tells which import it comes from.
+  and every observed value tells which import it comes from. State the **context** of each asset:
+  owner, environment, exposure (Internet, DMZ, internal, third party or unknown), technologies and
+  relations to other assets (resolves to, hosts, depends on); names that suggest a relation are
+  offered, never assumed. **Compare** the inventory with the previous engagement of the client to
+  see what is new, what changed (ports, versions, exposure) and what was not observed this time.
 - **Network analysis** under Assets › Network: summary, hosts, ports, map, port matrix, software
   and scan comparison. Explainable risk and priority per host (an aid to prioritise, not a
   replacement for the severity of findings), coverage, anomalies, correlations and an inventory of
