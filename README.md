@@ -121,6 +121,12 @@ No backend, no network requests: your data never leaves your browser.
   date, a note and evidence of the retest, compare it with the original side by side and deliver
   the retest section of the report. A later scan that still sees a finding marked remediated is
   pointed out; the status never changes on its own.
+- **Permissions matrix** in the card of an API or web application: who should be able to do what
+  (rows: endpoints, operations, properties) against who could really do it (columns: roles and
+  test accounts). Each cell holds the expected and the observed side; one that disagrees proposes
+  the finding that documents it (CWE-639, CWE-285) and the summary counts the ones still without
+  a finding. PenFlow runs no request: you write what you observed. Rows come from the hand or from
+  the `api` and `url` assets of the inventory; the matrix goes out and comes back as CSV.
 - **Next step, always in sight**: the Overview proposes the one thing to do next (define the scope,
   import, triage, add evidence, document, deliver) and shows the stage of the engagement. Press
   `?` for the keyboard shortcuts: `g c` goes to the candidates, `j`/`k`/`x` pick them, `p`
@@ -259,6 +265,13 @@ No backend, no network requests: your data never leaves your browser.
   Paste several lines into the value field to add them all at once.
   Scope checks never resolve names. Hosts and services outside it are marked in every view and in
   reports, and the command builder always leaves the exclusions out.
+- **Rules of engagement**, optional and folded away in the Scope view: who authorizes each entry,
+  escalation contacts with their hours, how to stop testing at once, request and concurrency
+  limits, whether destructive tests and social engineering are allowed, the levels of testing
+  allowed, the personal data policy and the third parties involved. They are saved in the scope
+  revisions and go to the report. The stop procedure is one click away in the header of every
+  view; the limits are a warning in the command builder and the queue, and a finding tested at a
+  level the rules do not allow says so. Nothing is ever blocked.
 - **Engagement data for other tools**, in Reports: the findings you documented as CSV or a
   documented JSON, the assets and their services as CSV or JSON, and target lists for `nmap -iL`
   that keep to the scope. CSV cells never run as spreadsheet formulas.
