@@ -256,7 +256,8 @@ No backend, no network requests: your data never leaves your browser.
   next date, the open critical and high findings of all of them and the recent activity, each
   leading back to where it lives. A locked encrypted engagement shows only its alias. The first
   visit opens on a welcome with **Create engagement** and **Try with sample data**, an engagement of
-  synthetic data only.
+  synthetic data only. The online demo opens first on a page that presents the application and its
+  features; **Try with sample data** there opens the same example engagement.
 - **Engagements with their details**: client, type, status, dates, reference and team. Find them
   by name, reference or client, filter by status, type or client, and sort by activity, name or due
   date. Each new engagement asks you to confirm you are authorised to test it.
