@@ -110,7 +110,11 @@ No backend, no network requests: your data never leaves your browser.
 - **Findings you document**, apart from what tools detect: a card in sections (affected assets,
   services and locations, description, impact, reproduction and remediation in safe Markdown),
   stable references such as `PF-001`, a CVSS 3.1 and 4.0 calculator whose score sets the
-  severity, the CWE catalogue of MITRE bundled for offline search, a library of finding
+  severity, the CWE catalogue of MITRE bundled for offline search, attack taxonomies beside it
+  (CAPEC patterns proposed from the CWEs of the finding, ATT&CK Enterprise techniques narrowed by
+  tactic down to sub-techniques, and OWASP references: the two Top 10 categories with a short line
+  of our own, ASVS and WSTG identifiers written by hand — the catalogues travel in the
+  application and are never downloaded), a library of finding
   templates (97 built in, in English, Spanish, German, French and Russian, offered in the
   language of your reports, plus your own), statuses from draft to confirmed, a validation apart from the status (suspected, validated,
   exploitable, not reproducible) with a confidence and the level of testing, structured
@@ -152,14 +156,16 @@ No backend, no network requests: your data never leaves your browser.
   location, device) is removed when an image is added, and a screenshot can be **redacted**:
   opaque boxes and a crop make a new PNG copy, the original is kept, and the report uses the
   redacted one.
-- **Methodologies and checklists**: six built-in methodologies in English and Spanish (generic
-  phases based on NIST SP 800-115, external network, internal network and Active Directory, web
-  application, API and mobile), with OWASP WSTG, ASVS, API Security Top 10 and MASVS identifiers
-  as references. Follow them as a checklist by phases with its progress, take notes, mark what
-  does not apply, record whether each control passed, failed or could not be evaluated, see what is still to test
-  (scope nobody touched, incomplete scans, services without tests), add items of your own, and create findings or add evidence from any item.
-  Updating to a new version of a methodology keeps the work done. Write your own in the Library,
-  from scratch or from a copy of a built-in one, and move them between browsers in a file.
+- **Methodologies and checklists**: twelve built-in methodologies in English and Spanish (the
+  generic NIST SP 800-115 phases, external and internal networks, Active Directory, web, API,
+  mobile, cloud and IAM, containers and Kubernetes, identity, TLS and cryptography, resilience,
+  and secure systems and network configuration), with public identifiers as references. Follow
+  them as a checklist by phases with its progress, take notes, mark what does not apply, record
+  whether each control passed, failed or could not be evaluated, and add findings, evidence and
+  assets. The Purple team panel records one ATT&CK technique at a time: event, SIEM arrival, alert,
+  identified user and asset, and response, with “not recorded” kept distinct from no. The report
+  includes a table of those observations. Updating to a new version of a methodology keeps the
+  work done. Write your own in the Library and move them between browsers in a file.
 - **Notes** of the engagement: meeting notes, test accounts given by the client and observations
   that are not findings, in safe Markdown with a title and tags, linked to findings and assets and
   listed in their cards. They save themselves, start from a template, and link a finding with `#`
@@ -247,6 +253,15 @@ No backend, no network requests: your data never leaves your browser.
   activity in one file, optionally encrypted with its own passphrase and checked hash by hash when
   imported. To back up, to move work between copies of PenFlow, or to merge the work of several
   auditors: changes on one side are joined, changes on both sides are asked record by record.
+- **Remediation with the client, without a server**: from Reports, send the client a self-contained
+  HTML page that opens offline in their browser, in the language of the report and with the
+  findings you choose (description, impact and remediation as plain text; never evidence or notes).
+  In it they mark each finding as remediated, in progress, risk accepted or not applicable, with a
+  date and a comment, and download a small response file to send back. Import it in Reports: it is
+  checked whole, shown before being applied and kept apart from the remediation you verified in the
+  retest, as what the client states. In Findings, a mark and a search term (`client:remediated`)
+  tell you what to retest first. The page makes no request at all, and can be protected with a
+  passphrase so that nothing of the engagement travels in clear.
 - **Report templates**: full technical, executive and retest built in, and your own in the Library
   with your sections and order, logo, accent colour, introduction and notices. Export and import
   them as JSON.
