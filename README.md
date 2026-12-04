@@ -166,6 +166,13 @@ No backend, no network requests: your data never leaves your browser.
   identified user and asset, and response, with “not recorded” kept distinct from no. The report
   includes a table of those observations. Updating to a new version of a methodology keeps the
   work done. Write your own in the Library and move them between browsers in a file.
+- **Threat model**: the **Threats** tab of Methodology lists the threats of the engagement with
+  their STRIDE category, the asset or flow they affect, the scenario, the expected control and the
+  test that verifies it. Start from the built-in templates for web applications, APIs and
+  multi-tenant SaaS. The test is a checklist item, so the result shown is the one of that control;
+  a threat without a test or without a result is a coverage gap the summary points out. Mark the
+  trust zone of your assets to filter by it, create a finding from a threat, and print the model
+  in the report.
 - **Notes** of the engagement: meeting notes, test accounts given by the client and observations
   that are not findings, in safe Markdown with a title and tags, linked to findings and assets and
   listed in their cards. They save themselves, start from a template, and link a finding with `#`
@@ -174,6 +181,17 @@ No backend, no network requests: your data never leaves your browser.
 - **Organised by engagement.** The sidebar follows the work: Overview, then Prepare (Scope,
   Methodology), Execute (Import, Assets, Findings, Evidence, Notes, Commands), Deliver (Reports) and Manage (Engagement settings). Save and
   encryption state are always visible in the header.
+- **Audit profiles.** Say what kind of work an engagement is when you create it (Web and API,
+  Internal infrastructure, External perimeter, Cloud, Code and supply chain, Purple team or
+  Complete) and the sidebar and tabs show what that work needs: a web engagement leaves out the
+  network analysis and the command builder. Anything that holds data is always shown, **Show
+  everything** in the sidebar and the search box reach the rest, and the methodologies and import
+  formats of the profile come first. Change it at any time in the engagement settings.
+- **Less on screen by default.** The rarely used parts are one click away instead of a tab each:
+  the port matrix, software and scan comparison of the network analysis sit under **More views**
+  (the comparison joins the tabs once there are two scans), Commands is one page with the builder,
+  its saved settings folded and the queue below, and the risk weights are under **Advanced** in
+  the engagement settings. Old links still open the same place.
 - **Import centre** for nmap (XML, grepable and normal), masscan (XML, list and JSON), Nuclei
   (JSON lines, `-jsonl`), Burp Suite (issues XML), OWASP ZAP (traditional XML or JSON), Nessus
   (`.nessus` v2), OpenVAS / Greenbone (XML report), SARIF (Semgrep, Gitleaks, Checkov, Trivy…),
@@ -247,12 +265,16 @@ No backend, no network requests: your data never leaves your browser.
 - **The report of the engagement**, made from what you documented: cover, document control,
   executive summary, scope, methodology coverage, findings with their evidence, retest and
   appendices, in the language you choose. One self-contained HTML file (no script, images
-  embedded), a print layout to save it as PDF, and Markdown with its images in a ZIP. Each report
-  is recorded in the activity with its SHA-256.
+  embedded), a Word document (DOCX) with named styles to lay your own Word template over it, a
+  print layout to save it as PDF, and Markdown with its images in a ZIP. Each report is recorded in
+  the activity with its SHA-256.
 - **Engagement packages** (`.penflow`): the whole engagement, its evidence files and its
   activity in one file, optionally encrypted with its own passphrase and checked hash by hash when
   imported. To back up, to move work between copies of PenFlow, or to merge the work of several
   auditors: changes on one side are joined, changes on both sides are asked record by record.
+- **A copy on your disk**: in Chrome and Edge, link the engagement to a `.penflow` file and PenFlow
+  keeps it up to date by itself, encrypted if the engagement is. In other browsers the Overview
+  reminds you to export the package after a week or 50 changes.
 - **Remediation with the client, without a server**: from Reports, send the client a self-contained
   HTML page that opens offline in their browser, in the language of the report and with the
   findings you choose (description, impact and remediation as plain text; never evidence or notes).
@@ -271,8 +293,10 @@ No backend, no network requests: your data never leaves your browser.
   next date, the open critical and high findings of all of them and the recent activity, each
   leading back to where it lives. A locked encrypted engagement shows only its alias. The first
   visit opens on a welcome with **Create engagement** and **Try with sample data**, an engagement of
-  synthetic data only. The online demo opens first on a page that presents the application and its
-  features; **Try with sample data** there opens the same example engagement.
+  synthetic data only. The online demo opens first on a page that tells why PenFlow is different:
+  a live count of the requests the page made to other servers (0, checked by your own browser)
+  and real screenshots of an engagement from scope to report; **Try with sample data** there opens
+  the same example engagement.
 - **Engagements with their details**: client, type, status, dates, reference and team. Find them
   by name, reference or client, filter by status, type or client, and sort by activity, name or due
   date. Each new engagement asks you to confirm you are authorised to test it.
@@ -286,14 +310,14 @@ No backend, no network requests: your data never leaves your browser.
   limits, whether destructive tests and social engineering are allowed, the levels of testing
   allowed, the personal data policy and the third parties involved. They are saved in the scope
   revisions and go to the report. The stop procedure is one click away in the header of every
-  view; the limits are a warning in the command builder and the queue, and a finding tested at a
+  view; the limits are a warning in Commands, above the builder and the queue, and a finding tested at a
   level the rules do not allow says so. Nothing is ever blocked.
 - **Engagement data for other tools**, in Reports: the findings you documented as CSV or a
   documented JSON, the assets and their services as CSV or JSON, and target lists for `nmap -iL`
   that keep to the scope. CSV cells never run as spreadsheet formulas.
 - **Prepare a command** from an asset or a finding: the command builder opens with their hosts as
   targets, leaves out whatever is outside the scope and shows the restrictions of the scope as a
-  warning, there and in the queue. PenFlow never runs it.
+  warning, for the builder and the queue below it. PenFlow never runs it.
 - **Activity** of each engagement: what changed, who and when, filterable and linked to where it
   happened. It never keeps the scope, notes or imported content.
 - **Clients**, with sector, notes and contacts: search them, archive them and see each client's
@@ -463,8 +487,11 @@ the makers of any other tool it reads.
 
 ## Problems and suggestions
 
-Open an [issue](https://github.com/apiraces-hiberuscom/penflow/issues). Please do not attach real
-engagement data or tool output: it describes someone's systems.
+Open an [issue](https://github.com/apiraces-hiberuscom/penflow/issues). If something was hard to
+use, the [«Something was hard to use» form](https://github.com/apiraces-hiberuscom/penflow/issues/new?template=friction.yml)
+asks for the profile, the view and what got in the way; the online demo links to it from Home.
+PenFlow has no telemetry, so this is how we learn. Please do not attach real engagement data or
+tool output: it describes someone's systems.
 
 ---
 

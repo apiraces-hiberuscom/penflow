@@ -1,0 +1,61 @@
+name: Something was hard to use
+description: Tell us where PenFlow got in your way. No data from your engagements, please.
+title: 'Hard to use: '
+labels: ['friction']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. PenFlow has no telemetry: this form is the only way we learn
+        where it gets in the way. **Never paste client data, hosts, credentials or findings from a
+        real engagement**; describe the situation with made-up or sample data.
+  - type: dropdown
+    id: profile
+    attributes:
+      label: Audit profile
+      description: The profile chosen when the engagement was created.
+      options:
+        - Web and API
+        - Internal infrastructure
+        - External perimeter
+        - Cloud
+        - Code and supply chain
+        - Purple team
+        - Complete
+        - I don't know
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: The view or tab (for example «Findings › Candidates» or «Reports»).
+    validations:
+      required: true
+  - type: textarea
+    id: trying
+    attributes:
+      label: What were you trying to do?
+    validations:
+      required: true
+  - type: textarea
+    id: cost
+    attributes:
+      label: What was hard?
+      description: What you expected, what happened instead, and how you got past it (if you did).
+    validations:
+      required: true
+  - type: dropdown
+    id: copy
+    attributes:
+      label: Copy of PenFlow
+      options:
+        - Online demo
+        - Portable copy
+        - Container
+        - Installed app (PWA)
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Shown at the foot of the sidebar (for example v0.85.0).
