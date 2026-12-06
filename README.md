@@ -33,10 +33,9 @@ No backend, no network requests: your data never leaves your browser.
 <br />
 
 > [!NOTE]
-> **Early stage.** PenFlow starts from [vnmap](https://github.com/apiraces-hiberuscom/vnmap), by
-> the same author. Today it covers vnmap's network analysis, organised around the engagement;
-> the rest of engagement management is being built on top of it, release by release (see
-> [Roadmap](#roadmap)).
+> **Before 1.0.** PenFlow started from [vnmap](https://github.com/apiraces-hiberuscom/vnmap), by
+> the same author, and now covers an engagement from scope to report. Until 1.0 the format of the
+> saved data may still change between releases (see [Roadmap](#roadmap)).
 
 ## Why PenFlow
 
@@ -69,14 +68,14 @@ No backend, no network requests: your data never leaves your browser.
         <source media="(prefers-color-scheme: dark)" srcset="docs/img/map-dark.png" />
         <img src="docs/img/map-light.png" alt="Host map grouped by subnet, coloured by risk" />
       </picture>
-      <p align="center"><b>Network map</b><br /><sub>By subnet, system, device, topology, relations or exposure. Colour is risk, size is open ports.</sub></p>
+      <p align="center"><b>Network map</b><br /><sub>By subnet, system, device, topology or relations. Colour is risk, size is open ports.</sub></p>
     </td>
     <td width="50%" valign="top">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="docs/img/findings-dark.png" />
-        <img src="docs/img/findings-light.png" alt="Findings sorted by severity, each with its next command" />
+        <img src="docs/img/findings-light.png" alt="Findings sorted by severity, with their triage status" />
       </picture>
-      <p align="center"><b>Findings</b><br /><sub>Built-in rules, each with why it matters, a triage status and the next command.</sub></p>
+      <p align="center"><b>Findings</b><br /><sub>Built-in rules, each with why it matters and a triage status.</sub></p>
     </td>
   </tr>
   <tr>
@@ -85,14 +84,14 @@ No backend, no network requests: your data never leaves your browser.
         <source media="(prefers-color-scheme: dark)" srcset="docs/img/host-dark.png" />
         <img src="docs/img/host-light.png" alt="Host panel with its risk, findings, ports and notes" />
       </picture>
-      <p align="center"><b>Every host in detail</b><br /><sub>Risk and why, findings, ports, services, scripts, tags, notes and remediation.</sub></p>
+      <p align="center"><b>Every host in detail</b><br /><sub>Risk and why, findings, ports, services, scripts, tags and notes.</sub></p>
     </td>
     <td width="50%" valign="top">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="docs/img/builder-dark.png" />
-        <img src="docs/img/builder-light.png" alt="Command builder with the command explained part by part" />
+        <source media="(prefers-color-scheme: dark)" srcset="docs/img/notes-dark.png" />
+        <img src="docs/img/notes-light.png" alt="A note read and written in place, with links to an asset and a finding" />
       </picture>
-      <p align="center"><b>Command builder</b><br /><sub>Scenarios, an authorized scope and a reverse mode that explains any command you paste.</sub></p>
+      <p align="center"><b>Notes as a notebook</b><br /><sub>Read and write in the same place, and link findings, assets and other notes with [[.</sub></p>
     </td>
   </tr>
 </table>
@@ -100,9 +99,10 @@ No backend, no network requests: your data never leaves your browser.
 - **Engagement summary** on Overview: client, status, dates and days to delivery, assets in and out
   of scope, findings and candidates to triage, methodology progress, a list of what is pending
   before delivery (checklist items still open among them) with a link to each place, the
-  recent activity and a way to the network analysis. A quality panel measures the pentest itself:
-  false positives, validated findings, evidence, reviewed assets, controls with a result, mean
-  time to remediate and regressions, each saying what it counts and what data is missing.
+  recent activity and a way to the network analysis. A folded quality panel at its foot measures
+  the pentest itself: false positives, validated findings, evidence, reviewed assets, controls with
+  a result, mean time to remediate and regressions, each saying what it counts and what data is
+  missing.
 - **Attack chains:** join findings, in the order of the attack, into a chain with its impact and a
   note per step, drawn as a simple flow. Its severity is yours, with a reason; the most severe step
   is shown as a reference only. The report tells the attack narrative before the detailed
@@ -173,28 +173,35 @@ No backend, no network requests: your data never leaves your browser.
   a threat without a test or without a result is a coverage gap the summary points out. Mark the
   trust zone of your assets to filter by it, create a finding from a threat, and print the model
   in the report.
-- **Notes** of the engagement: meeting notes, test accounts given by the client and observations
-  that are not findings, in safe Markdown with a title and tags, linked to findings and assets and
-  listed in their cards. They save themselves, start from a template, and link a finding with `#`
-  or an asset with `@` as you type. A note can be marked as holding credentials only in an encrypted
-  engagement, and such notes stay out of packages without a passphrase. Notes never go to a report.
+- **Notes as a notebook**: meeting notes, test accounts given by the client and observations that
+  are not findings, with a title and tags, listed beside the open note. A note reads formatted and
+  is written in the same place: only the line you are on shows its Markdown, and task boxes tick
+  with a click. Type `[[` to link a finding, an asset or another note; the links of a note are the
+  ones its text holds, Ctrl+click opens them, and asset and finding cards show each note that
+  mentions them with the sentence where it does. Notes save themselves and start from a template.
+  A note can be marked as holding credentials only in an encrypted engagement, and such notes stay
+  out of packages without a passphrase. Notes never go to a report.
+- **Credentials and secrets** found during the engagement, in Findings › Credentials: passwords,
+  hashes, tickets, tokens and keys, whose they are, where they came from, where they were tried
+  and what they opened. Valid on two assets or more marks them as reused. Only in encrypted
+  engagements, hidden until you ask, never in the activity, the search, a CSV or a package without
+  a passphrase; the report counts them by kind.
 - **Organised by engagement.** The sidebar follows the work: Overview, then Prepare (Scope,
-  Methodology), Execute (Import, Assets, Findings, Evidence, Notes, Commands), Deliver (Reports) and Manage (Engagement settings). Save and
+  Methodology), Execute (Import, Assets, Findings, Evidence, Notes), Deliver (Reports) and Manage (Engagement settings). Save and
   encryption state are always visible in the header.
 - **Audit profiles.** Say what kind of work an engagement is when you create it (Web and API,
   Internal infrastructure, External perimeter, Cloud, Code and supply chain, Purple team or
   Complete) and the sidebar and tabs show what that work needs: a web engagement leaves out the
-  network analysis and the command builder. Anything that holds data is always shown, **Show
+  network analysis. Anything that holds data is always shown, **Show
   everything** in the sidebar and the search box reach the rest, and the methodologies and import
   formats of the profile come first. Change it at any time in the engagement settings.
-- **Less on screen by default.** The rarely used parts are one click away instead of a tab each:
-  the port matrix, software and scan comparison of the network analysis sit under **More views**
-  (the comparison joins the tabs once there are two scans), Commands is one page with the builder,
-  its saved settings folded and the queue below, and the risk weights are under **Advanced** in
-  the engagement settings. Old links still open the same place.
+- **Less on screen by default.** The rarely used parts are one click away instead of a tab each.
+  Every mode of the network analysis (summary, hosts, ports, map, port matrix, software and scan
+  comparison) is in one row of tabs. Old links still open the same place.
 - **Import centre** for nmap (XML, grepable and normal), masscan (XML, list and JSON), Nuclei
   (JSON lines, `-jsonl`), Burp Suite (issues XML), OWASP ZAP (traditional XML or JSON), Nessus
-  (`.nessus` v2), OpenVAS / Greenbone (XML report), SARIF (Semgrep, Gitleaks, Checkov, Trivy…),
+  (`.nessus` v2), OpenVAS / Greenbone (XML report), testssl.sh (JSON) and sslscan (XML), ffuf and
+  feroxbuster (JSON), SARIF (Semgrep, Gitleaks, Checkov, Trivy…),
   Trivy JSON and OWASP Dependency-Check (JSON or XML) results, CycloneDX and SPDX SBOMs, and any
   other CSV:
   drop the files, choose them or paste the output and see what was understood before anything is
@@ -225,6 +232,10 @@ No backend, no network requests: your data never leaves your browser.
   triage, one candidate per NVT, host, port and protocol, with the threat, CVE, CVSS and what the
   NVT saw. The quality of detection (QoD) is shown as confidence, and results under 70 % are
   hidden until you ask for them, as in Greenbone. Log results are kept as data of each asset.
+- **TLS and web content**: testssl.sh and sslscan fill the same TLS cards as nmap's scripts, and
+  their own checks (Heartbleed, ROBOT, insecure renegotiation…) arrive as candidates, never twice.
+  Every path ffuf or feroxbuster found is listed on the web port of its asset; exposed files (`.git`,
+  `.env`, backups) and reachable administration paths become candidates.
 - **Code and configuration results** (SARIF) land in the same triage, one candidate per result
   on its repository, with file and line, the tool and a suggested severity. Repositories are assets
   of their own, never hosts of the network views; suppressed results arrive dismissed, and secrets
@@ -257,7 +268,7 @@ No backend, no network requests: your data never leaves your browser.
   see what is new, what changed (ports, versions, exposure) and what was not observed this time.
 - **Network analysis** under Assets › Network: summary, hosts, ports, map, port matrix, software
   and scan comparison. Explainable risk and priority per host (an aid to prioritise, not a
-  replacement for the severity of findings), coverage, anomalies, correlations and an inventory of
+  replacement for the severity of findings), coverage, correlations and an inventory of
   products and versions. A host opens its asset card from any of them.
 - **Known vulnerabilities** from the `vulners` script or from a CVE base you import (NVD JSON 2.0),
   with known exploitation (CISA KEV) and EPSS scores (FIRST) from files you import, on candidates,
@@ -287,8 +298,10 @@ No backend, no network requests: your data never leaves your browser.
 - **Report templates**: full technical, executive and retest built in, and your own in the Library
   with your sections and order, logo, accent colour, introduction and notices. Export and import
   them as JSON.
-- **Network report and data exports** in HTML, Markdown, CSV and JSON, below the report of the
-  engagement. Whatever you write is always shown as text, never as HTML.
+- **Data exports** in CSV and JSON for other tools, below the report of the engagement: your
+  findings, the assets and their services, target lists and the data of the scans (hosts, ports and
+  candidates, limited to the network filters if you want). Whatever you write is always shown as
+  text, never as HTML.
 - **Home**, the panel of every engagement: the active ones with their methodology progress and
   next date, the open critical and high findings of all of them and the recent activity, each
   leading back to where it lives. A locked encrypted engagement shows only its alias. The first
@@ -304,20 +317,18 @@ No backend, no network requests: your data never leaves your browser.
   compare, restrictions and time windows, and target lists for nmap `-iL` and `--excludefile`.
   Paste several lines into the value field to add them all at once.
   Scope checks never resolve names. Hosts and services outside it are marked in every view and in
-  reports, and the command builder always leaves the exclusions out.
+  reports, and target lists always leave the exclusions out. Copy the hosts of a table or an
+  inventory row as a target list, one per line, without those outside the scope.
 - **Rules of engagement**, optional and folded away in the Scope view: who authorizes each entry,
   escalation contacts with their hours, how to stop testing at once, request and concurrency
   limits, whether destructive tests and social engineering are allowed, the levels of testing
-  allowed, the personal data policy and the third parties involved. They are saved in the scope
+  allowed, the personal data policy, the third parties involved and the test sources (the
+  addresses, networks or machines you test from). They are saved in the scope
   revisions and go to the report. The stop procedure is one click away in the header of every
-  view; the limits are a warning in Commands, above the builder and the queue, and a finding tested at a
-  level the rules do not allow says so. Nothing is ever blocked.
+  view, and a finding tested at a level the rules do not allow says so. Nothing is ever blocked.
 - **Engagement data for other tools**, in Reports: the findings you documented as CSV or a
   documented JSON, the assets and their services as CSV or JSON, and target lists for `nmap -iL`
   that keep to the scope. CSV cells never run as spreadsheet formulas.
-- **Prepare a command** from an asset or a finding: the command builder opens with their hosts as
-  targets, leaves out whatever is outside the scope and shows the restrictions of the scope as a
-  warning, for the builder and the queue below it. PenFlow never runs it.
 - **Activity** of each engagement: what changed, who and when, filterable and linked to where it
   happened. It never keeps the scope, notes or imported content.
 - **Clients**, with sector, notes and contacts: search them, archive them and see each client's
@@ -338,7 +349,10 @@ No backend, no network requests: your data never leaves your browser.
 
 ## Roadmap
 
-Planned for the next releases, all in the browser and without network:
+Next comes **1.0**, with no new features: the format of the saved data and of packages fixed (from
+1.0 on, every 1.x opens what an earlier one saved), the whole application used on real engagements
+from scope to report, and a short user guide. After that, new features come only when real use
+asks for them; all of them in the browser and without network.
 
 ## Four ways to use it
 
@@ -469,8 +483,7 @@ files of earlier versions, and those exported from vnmap, can be imported too.
   Security Policy (`connect-src 'none'`) enforces it: the page cannot send your data anywhere.
 - **Imported content is always shown as text**, never interpreted as HTML: banners, script output
   and tool reports are written by the systems under test.
-- **It never runs tools or commands.** It only writes commands for you to copy and reads the files
-  you give it.
+- **It never runs tools or commands.** It only reads the files you give it.
 - **Transparent build.** This repository publishes the application exactly as it runs: the
   JavaScript in the [`gh-pages`](https://github.com/apiraces-hiberuscom/penflow/tree/gh-pages)
   branch and in each release is minified, not obfuscated. The source code is kept in a separate
