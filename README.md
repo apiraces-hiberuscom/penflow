@@ -34,8 +34,9 @@ No backend, no network requests: your data never leaves your browser.
 
 > [!NOTE]
 > **Before 1.0.** PenFlow started from [vnmap](https://github.com/apiraces-hiberuscom/vnmap), by
-> the same author, and now covers an engagement from scope to report. Until 1.0 the format of the
-> saved data may still change between releases (see [Roadmap](#roadmap)).
+> the same author, and now covers an engagement from scope to report. From 0.107.0 the format of the
+> saved data is fixed: every later version, up to 2.0, opens what an earlier one saved (see
+> [Roadmap](#roadmap)).
 
 ## Why PenFlow
 
@@ -181,13 +182,18 @@ No backend, no network requests: your data never leaves your browser.
   mentions them with the sentence where it does. Notes save themselves and start from a template.
   A note can be marked as holding credentials only in an encrypted engagement, and such notes stay
   out of packages without a passphrase. Notes never go to a report.
+- **Take notes like in Obsidian and leave with the report done.** From a note, one click turns a
+  section or a selection into a finding (its assets and evidence included, and the note links
+  back), a code block into text evidence with its SHA-256, and a selected secret into a credential
+  of the encrypted engagement, leaving `[[PF-001]]`, `[[EV-001]]` or `[[CR-001]]` in its place.
+  `[[` also links evidence and credentials.
 - **Credentials and secrets** found during the engagement, in Findings › Credentials: passwords,
   hashes, tickets, tokens and keys, whose they are, where they came from, where they were tried
   and what they opened. Valid on two assets or more marks them as reused. Only in encrypted
   engagements, hidden until you ask, never in the activity, the search, a CSV or a package without
   a passphrase; the report counts them by kind.
 - **Organised by engagement.** The sidebar follows the work: Overview, then Prepare (Scope,
-  Methodology), Execute (Import, Assets, Findings, Evidence, Notes), Deliver (Reports) and Manage (Engagement settings). Save and
+  Methodology), Execute (Import, Notes, Assets, Findings, Evidence), Deliver (Reports) and Manage (Engagement settings). Save and
   encryption state are always visible in the header.
 - **Audit profiles.** Say what kind of work an engagement is when you create it (Web and API,
   Internal infrastructure, External perimeter, Cloud, Code and supply chain, Purple team or
@@ -341,17 +347,57 @@ No backend, no network requests: your data never leaves your browser.
   Its retest, its copies and the packages you import can be encrypted too, each with its own
   passphrase.
 - **Storage** in Settings: how much this browser keeps, persistent storage, the files of each
-  engagement, and emptying the trash or the original copies of imports of the open one.
+  engagement, and emptying the trash or the original copies of imports of the open one. **Erase
+  all data** removes every engagement (encrypted ones too), client, library item, file and
+  preference from this browser at once, after you type a confirmation word; it cannot be undone.
+- **Archive or delete any engagement**, the open one and the only one included, from the list of
+  engagements or from its settings. Deleting asks you to type its name.
 - **Your profile and preferences**, kept in this browser: display name, interface and report
   language, theme, evidence size limit and image metadata removal, in **Settings**.
 - **Five languages** (English, Español, Deutsch, Français, Русский), light, dark and high contrast
   themes, and keyboard and screen reader support.
 
+## Quick guide: from an empty engagement to the report
+
+The path most engagements follow. Every step is optional except the first one, and what you skip
+is shown as missing rather than guessed.
+
+1. **Create the engagement.** In **Engagements › New engagement**, give it a name, a profile
+   (web and API, internal, external, cloud, code, purple team or complete), the client and dates,
+   and confirm the authorized use. For real work, **Engagement settings › General › Encrypt this
+   engagement** with a passphrase.
+2. **Define the scope.** In **Scope**, add what you may test and what is excluded (networks, IPs,
+   domains, URLs), the rules of engagement and the stop contact, then **Save the scope**.
+3. **Pick a methodology.** In **Methodology › Add methodology**, choose the checklist for the job;
+   mark each control's status and result as you test.
+4. **Import your tools.** Drop the output of Nmap, Nuclei, Burp, ZAP, Nessus, testssl.sh and the
+   others in **Import**. Check the preview before confirming: what is out of scope and how many
+   hosts and detections come in. The original file is kept.
+5. **Take notes while you work.** In **Notes**, write as in a notebook: `[[` links an asset, a
+   finding, an evidence or another note; code blocks keep commands and output. Select text and use
+   **Turn into** to create a finding, save evidence or store a credential (encrypted engagements
+   only) without copying anything twice.
+6. **Triage and document.** In **Findings › Candidates**, dismiss false positives and promote what
+   is real. Complete each finding (severity and CVSS, CWE, description, impact, steps, remediation,
+   affected assets and evidence), or start from a template of the library.
+7. **Write the report.** In **Reports**, choose the template and language, go through the index
+   (report details, executive summary, limitations, the parts to include) and review **Before
+   delivering**. Click a title in the preview to edit that part. Download HTML, Word or Markdown,
+   or print to PDF.
+8. **Close the loop.** Send the client the **Client remediation** page and apply their answer;
+   later, a retest copy of the engagement checks what was fixed.
+9. **Keep and move it.** **Engagement settings › Package and archive › Export package** saves the
+   whole engagement (encrypted if you choose) to open in another copy of PenFlow; archive it when
+   you are done, delete it from its settings, or erase all PenFlow data in **Settings › Storage**.
+
+Press <kbd>?</kbd> anywhere (outside a text field) for the keyboard shortcuts.
+
 ## Roadmap
 
-Next comes **1.0**, with no new features: the format of the saved data and of packages fixed (from
-1.0 on, every 1.x opens what an earlier one saved), the whole application used on real engagements
-from scope to report, and a short user guide. After that, new features come only when real use
+**1.0** is out: the whole application used on real engagements from scope to report, and a short
+user guide. The format of the saved data and of packages is already fixed:
+from 0.107.0 up to 2.0, every version opens what an earlier one saved, and a package made by a later
+version opens with a warning. After that, new features come only when real use
 asks for them; all of them in the browser and without network.
 
 ## Four ways to use it
