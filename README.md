@@ -180,17 +180,17 @@ No backend, no network requests: your data never leaves your browser.
   with a click. Type `[[` to link a finding, an asset or another note; the links of a note are the
   ones its text holds, Ctrl+click opens them, and asset and finding cards show each note that
   mentions them with the sentence where it does. Notes save themselves and start from a template.
-  A note can be marked as holding credentials only in an encrypted engagement, and such notes stay
+  A note can be marked as holding credentials only in an engagement with a passphrase, and such notes stay
   out of packages without a passphrase. Notes never go to a report.
 - **Take notes like in Obsidian and leave with the report done.** From a note, one click turns a
   section or a selection into a finding (its assets and evidence included, and the note links
   back), a code block into text evidence with its SHA-256, and a selected secret into a credential
-  of the encrypted engagement, leaving `[[PF-001]]`, `[[EV-001]]` or `[[CR-001]]` in its place.
+  of an engagement with a passphrase, leaving `[[PF-001]]`, `[[EV-001]]` or `[[CR-001]]` in its place.
   `[[` also links evidence and credentials.
 - **Credentials and secrets** found during the engagement, in Findings › Credentials: passwords,
   hashes, tickets, tokens and keys, whose they are, where they came from, where they were tried
-  and what they opened. Valid on two assets or more marks them as reused. Only in encrypted
-  engagements, hidden until you ask, never in the activity, the search, a CSV or a package without
+  and what they opened. Valid on two assets or more marks them as reused. Only in engagements
+  with a passphrase, hidden until you ask, never in the activity, the search, a CSV or a package without
   a passphrase; the report counts them by kind.
 - **Organised by engagement.** The sidebar follows the work: Overview, then Prepare (Scope,
   Methodology), Execute (Import, Notes, Assets, Findings, Evidence), Deliver (Reports) and Manage (Engagement settings). Save and
@@ -289,6 +289,13 @@ No backend, no network requests: your data never leaves your browser.
   activity in one file, optionally encrypted with its own passphrase and checked hash by hash when
   imported. To back up, to move work between copies of PenFlow, or to merge the work of several
   auditors: changes on one side are joined, changes on both sides are asked record by record.
+- **Work as a team through git**: in Chrome and Edge, **Engagement settings › Team** links the
+  engagement to a folder that is a git repository. Each auditor writes only their own encrypted file
+  there, so git never meets a conflict; PenFlow watches the folder and merges your teammates' work
+  as soon as your git brings it, and asks you only when two people changed the same record. PenFlow
+  itself never connects to anything: your own git pulls and pushes (the tab gives you a script that
+  does it every minute). Everything in the folder is encrypted with one team passphrase you share
+  outside PenFlow.
 - **A copy on your disk**: in Chrome and Edge, link the engagement to a `.penflow` file and PenFlow
   keeps it up to date by itself, encrypted if the engagement is. In other browsers the Overview
   reminds you to export the package after a week or 50 changes.
@@ -339,9 +346,21 @@ No backend, no network requests: your data never leaves your browser.
   happened. It never keeps the scope, notes or imported content.
 - **Clients**, with sector, notes and contacts: search them, archive them and see each client's
   engagements on its sheet. They are kept unencrypted in this browser, and the view says so; the
-  client of an encrypted engagement is kept inside it.
-- **Encryption per engagement** with a passphrase (AES-256-GCM, PBKDF2-SHA-256 with 600 000
-  iterations), from its settings or when it is created. Only the alias you choose is shown while
+  client of an engagement with a passphrase is kept inside it.
+- **Encrypted by default.** Every engagement is stored encrypted (AES-256-GCM) with nothing to
+  set up: its key is wrapped by a key of this browser that the page can use but never read. The
+  padlock in the header says so and what it covers: it keeps the data unreadable in the browser
+  storage, but not from whoever copies the whole browser profile. Engagements kept in clear by an
+  earlier version are encrypted when you open them.
+- **One auditor passphrase** for every engagement, in Settings: a copy of the browser profile can
+  no longer open them, and every engagement can keep credentials and secrets. PenFlow asks for it
+  once when it opens (**Unlock PenFlow**), and **Lock** closes them all. A recovery code is offered
+  when you set it, shown once, to set a new passphrase if you forget it; without passphrase and
+  code, the engagements it protects cannot be recovered. “Set a passphrase” in credentials and
+  notes offers it without leaving the view.
+- **A passphrase per engagement** instead (PBKDF2-SHA-256 with 600 000 iterations), from its
+  settings or when it is created: then a copy of the profile cannot open it either, and
+  credentials and secrets can be kept. Only the alias you choose is shown while
   it is locked, and there is no recovery if the passphrase is forgotten. **Lock** it from the
   header at any time; it locks by itself after 15 minutes without activity (5 to 120 in Settings).
   Its retest, its copies and the packages you import can be encrypted too, each with its own
@@ -364,8 +383,8 @@ is shown as missing rather than guessed.
 
 1. **Create the engagement.** In **Engagements › New engagement**, give it a name, a profile
    (web and API, internal, external, cloud, code, purple team or complete), the client and dates,
-   and confirm the authorized use. For real work, **Engagement settings › General › Encrypt this
-   engagement** with a passphrase.
+   and confirm the authorized use. It is stored encrypted in this browser from the start; for real
+   work, also give it a passphrase in **Engagement settings › General › Set a passphrase**.
 2. **Define the scope.** In **Scope**, add what you may test and what is excluded (networks, IPs,
    domains, URLs), the rules of engagement and the stop contact, then **Save the scope**.
 3. **Pick a methodology.** In **Methodology › Add methodology**, choose the checklist for the job;
@@ -375,8 +394,8 @@ is shown as missing rather than guessed.
    hosts and detections come in. The original file is kept.
 5. **Take notes while you work.** In **Notes**, write as in a notebook: `[[` links an asset, a
    finding, an evidence or another note; code blocks keep commands and output. Select text and use
-   **Turn into** to create a finding, save evidence or store a credential (encrypted engagements
-   only) without copying anything twice.
+   **Turn into** to create a finding, save evidence or store a credential (engagements with a
+   passphrase only) without copying anything twice.
 6. **Triage and document.** In **Findings › Candidates**, dismiss false positives and promote what
    is real. Complete each finding (severity and CVSS, CWE, description, impact, steps, remediation,
    affected assets and evidence), or start from a template of the library.
@@ -523,13 +542,28 @@ engagement, open **Engagement settings › Package and archive** and use **Expor
 copy and **Import a package** in the other (a package dropped in Import is recognised too). JSON
 files of earlier versions, and those exported from vnmap, can be imported too.
 
+### Working as a team
+
+1. Create an empty private repository on your team's git server and clone it.
+2. In PenFlow, open **Engagement settings › Team**, choose that folder and start the team folder
+   with a team passphrase (one for the whole folder, different from your own).
+3. Push it, and give your teammates the repository and the passphrase outside PenFlow.
+4. Each teammate clones the repository, chooses the folder in **Engagement settings › Team** and
+   types the passphrase: the engagement opens in their browser.
+5. Keep the folder in sync with `git pull --rebase` and `git push`, or leave running the script
+   the tab shows (sh or PowerShell). PenFlow merges what arrives; conflicts wait in the Team tab.
+
+Git keeps its history for ever, even what you delete later: the folder is always encrypted, but
+choose who can read the repository as you would for the engagement itself.
+
 ## Privacy
 
 - **No network requests.** Everything is parsed and stored in your browser. A strict Content
   Security Policy (`connect-src 'none'`) enforces it: the page cannot send your data anywhere.
 - **Imported content is always shown as text**, never interpreted as HTML: banners, script output
   and tool reports are written by the systems under test.
-- **It never runs tools or commands.** It only reads the files you give it.
+- **It never runs tools or commands.** It only reads the files you give it. A team folder is
+  synced by your own git, never by PenFlow, and PenFlow only reads the files of `.git`.
 - **Transparent build.** This repository publishes the application exactly as it runs: the
   JavaScript in the [`gh-pages`](https://github.com/apiraces-hiberuscom/penflow/tree/gh-pages)
   branch and in each release is minified, not obfuscated. The source code is kept in a separate
